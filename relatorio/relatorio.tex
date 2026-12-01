@@ -1,0 +1,289 @@
+% Trabalho Final - Introducao a Ciencia da Informacao (UFSM01294, UFSM 2026/2)
+% Formatacao ABNT (NBR 14724, NBR 6023, NBR 10520) seguindo o MDT da UFSM,
+% no mesmo modelo do T2 de Estrutura de Dados
+% Compilar: pdflatex relatorio.tex (duas vezes, para o sumario e as referencias cruzadas)
+\documentclass[12pt,openany,oneside,a4paper,english,brazil,sumario=tradicional]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathptmx}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xurl}
+% nao quebra o endereco logo depois de "https:"
+\renewcommand{\UrlBigBreaks}{}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% ---------- secoes no padrao do MDT/UFSM ----------
+% primaria: MAIUSCULAS e negrito; secundaria: MAIUSCULAS sem negrito
+\renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+\renewcommand{\ABNTEXsectionfont}{\rmfamily\mdseries}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+
+% quadros (informacao textual), numerados em sequencia no documento todo
+\newcommand{\quadroname}{Quadro}
+\newfloat{quadro}{loq}{\quadroname}
+
+% legendas em fonte reduzida, separadas por travessao (exigencia da ABNT)
+\captionnamefont{\ABNTEXfontereduzida}
+\captiontitlefont{\ABNTEXfontereduzida}
+\captiondelim{ -- }
+
+% colunas do quadro alinhadas a esquerda
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ---------- dados do trabalho ----------
+\titulo{QUANDO O PEDIDO VEM PELO CÉU:\\ A ENTREGA POR DRONES NO IFOOD E NA AMAZON}
+\autor{Diego Kelme Santos da Silva\\Gabriel Araujo Sangoi\\Pedro Augusto Klein}
+\local{Santa Maria, RS}
+\data{2026}
+\orientador[Professor:]{Andre Zanki Cordenonsi}
+\instituicao{}
+\tipotrabalho{Relatório}
+\addto\captionsbrazil{\renewcommand{\contentsname}{SUMÁRIO}}
+\preambulo{Relatório apresentado à disciplina de Introdução à Ciência da Informação, do Curso de Graduação em Sistemas de Informação da Universidade Federal de Santa Maria (UFSM, RS), como requisito parcial para avaliação do Trabalho Final: Identificando Tendências em Tecnologia da Informação.}
+
+\makeatletter
+\hypersetup{
+  pdftitle={Quando o pedido vem pelo céu: a entrega por drones no iFood e na Amazon},
+  pdfauthor={Diego Kelme Santos da Silva, Gabriel Araujo Sangoi, Pedro Augusto Klein},
+  pdfsubject={Introdução à Ciência da Informação - Trabalho Final},
+  colorlinks=true, linkcolor=black, citecolor=black, filecolor=black, urlcolor=black,
+  bookmarksdepth=4
+}
+\makeatother
+
+% capa no modelo do MDT/UFSM
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \centering
+    \includegraphics[width=3.2cm]{figuras/ufsm_logo_colorido.png}\par
+    \vspace{0.6cm}
+    {\bfseries UNIVERSIDADE FEDERAL DE SANTA MARIA\\
+    CENTRO DE TECNOLOGIA\\
+    CURSO DE GRADUAÇÃO EM SISTEMAS DE INFORMAÇÃO\par}
+    \vspace*{3cm}
+    {\imprimirautor\par}
+    \vfill
+    {\bfseries\imprimirtitulo\par}
+    \vfill
+    \vspace*{3cm}
+    \imprimirlocal\\
+    \imprimirdata
+  \end{capa}
+}
+
+\begin{document}
+
+\selectlanguage{brazil}
+\frenchspacing
+
+% ================= PRE-TEXTUAIS =================
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto*
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ================= TEXTUAIS =================
+\textual
+\pagestyle{simple}
+\aliaspagestyle{chapter}{simple}
+
+% 150 a 250 palavras
+\chapter{INTRODUÇÃO}
+
+Pedir comida ou comprar pela internet já faz parte da rotina, mas alguém ainda precisa levar o pedido até o cliente. Essa etapa final da entrega é chamada de última milha. A entrega por drones propõe fazer parte desse caminho, ou todo ele, pelo ar.
+
+Neste trabalho, drone é uma aeronave sem piloto a bordo (AGÊNCIA NACIONAL DE AVIAÇÃO CIVIL, 2026) usada para transportar pacotes pequenos. Escolhemos dois casos. No iFood, o drone faz um trecho do percurso e um entregador termina a entrega (FIGUEIREDO, 2026). Na Amazon, o serviço Prime Air leva o pacote até um ponto escolhido na casa do cliente (GREENAWALT, 2025).
+
+Os dois serviços já funcionam, mas alcançam poucos lugares. O iFood tem duas rotas no Brasil (MUNDO LOGÍSTICA, 2026). Em agosto de 2026, a Amazon operava a partir de 11 locais nos Estados Unidos e planejava atender quase 500 cidades até o fim do ano (GREENAWALT, 2026). Por isso, consideramos que a entrega por drones ainda não chegou ao mercado convencional.
+
+O objetivo é explicar o que muda em relação à entrega tradicional, comparar os dois modelos e discutir seus impactos e obstáculos. Drones militares, agrícolas e de transporte de pessoas ficaram fora do trabalho.
+
+% 350 a 500 palavras
+\chapter{FUNDAMENTAÇÃO}
+
+\section{A ENTREGA TRADICIONAL}
+
+A última milha é a etapa final da entrega, que liga o centro de distribuição ao consumidor (MATOS, 2025). Ao estudar a Amazon e o Mercado Livre na Região Metropolitana de São Paulo, o autor mostra que há pequenos galpões espalhados pela cidade, de onde os entregadores saem em vans, carros ou motos.
+
+No delivery de comida, o pedido sai do restaurante e costuma percorrer uma distância menor. O entregador pode mudar de rota, falar com o cliente e entrar em prédios, mas depende do trânsito e do acesso ao local. Em Barueri (SP), quase 50\% dos pedidos para alguns condomínios eram recusados por causa da espera nas portarias e da dificuldade de acesso (FIGUEIREDO, 2026). Entre Aracaju e Barra dos Coqueiros, em Sergipe, o caminho por terra tem cerca de 36~km e leva uma hora. Pelo ar, são menos de 4~km (MUNDO LOGÍSTICA, 2026).
+
+\section{DRONES E REGRAS DE VOO}
+
+Trocar a moto pelo drone não basta. A operação precisa de rotas autorizadas, navegação, acompanhamento remoto e locais seguros para receber a carga. Em distâncias maiores, o drone também pode voar além da linha de visada visual, operação conhecida pela sigla BVLOS (\emph{beyond visual line of sight}).
+
+No Brasil, o Regulamento Brasileiro da Aviação Civil (RBAC) nº~100 foi aprovado em junho de 2026 (AGÊNCIA NACIONAL DE AVIAÇÃO CIVIL, 2026). Ele divide as operações por risco em três categorias: aberta, específica e certificada. Na específica, o operador deve seguir um cenário padrão ou obter uma autorização após a avaliação de risco (AGÊNCIA GOV, 2026). Nos Estados Unidos, a regra conhecida como Part~108, pensada para ampliar os voos BVLOS de rotina, ainda não tinha sido publicada em 17 de novembro de 2026 (DUKOWITZ, 2026).
+
+\section{O ABISMO DA ADOÇÃO}
+
+Geoffrey Moore usa a curva de difusão de Everett Rogers e coloca um abismo entre os primeiros usuários de uma tecnologia e a maioria inicial (MOORE, 1991 \emph{apud} FERNANDES, 2026). Os primeiros compram pela visão de futuro. Os outros esperam o risco diminuir e querem uma solução completa. A Figura~\ref{fig:abismo} mostra essa ideia e onde, em nossa avaliação, está a entrega por drones.
+
+\begin{figure}[htb]
+  \caption{\label{fig:abismo}O abismo na adoção de uma nova tecnologia}
+  \centering
+  \begin{tikzpicture}[font=\footnotesize]
+    \fill[blue!12] (0.4,0) -- plot[domain=0.4:4.2,samples=60] (\x,{3.2*exp(-(\x-7.2)*(\x-7.2)/7.5)}) -- (4.2,0) -- cycle;
+    \fill[blue!25] (5.4,0) -- plot[domain=5.4:8.4,samples=60] (\x,{3.2*exp(-(\x-7.2)*(\x-7.2)/7.5)}) -- (8.4,0) -- cycle;
+    \fill[blue!12] (8.4,0) -- plot[domain=8.4:13.2,samples=60] (\x,{3.2*exp(-(\x-7.2)*(\x-7.2)/7.5)}) -- (13.2,0) -- cycle;
+    \draw[thick] plot[domain=0.4:4.2,samples=60] (\x,{3.2*exp(-(\x-7.2)*(\x-7.2)/7.5)});
+    \draw[thick] plot[domain=5.4:13.2,samples=80] (\x,{3.2*exp(-(\x-7.2)*(\x-7.2)/7.5)});
+    \draw[dashed] (4.2,0) -- (4.2,3.2) (5.4,0) -- (5.4,3.2);
+    \draw[-{Latex}] (0,0) -- (13.8,0);
+    \node[below] at (2.2,0) {Primeiros usuários};
+    \node[below,font=\footnotesize\bfseries] at (4.8,0) {Abismo};
+    \node[below] at (6.95,0) {Maioria inicial};
+    \node[below] at (10.6,0) {Demais usuários};
+    \node[below] at (13.5,-0.45) {Tempo};
+    \node[align=center,draw,rounded corners,fill=white] (drone) at (1.9,2.5) {Entrega por drones\\(nossa avaliação)};
+    \draw[-{Latex},thick] (drone.south east) -- (3.75,0.78);
+  \end{tikzpicture}
+  \fonte{Elaborado pelos autores (2026), com base em Fernandes (2026).}
+\end{figure}
+
+Fernandes (2026) critica o modelo. Segundo ele, a curva original não tem saltos, e uma empresa pode fracassar por outros motivos, como um produto fraco ou um mercado pequeno. Por isso, usamos o abismo como ferramenta de análise, e não como regra. Um teste que dá certo não garante a adoção: o serviço também precisa ser seguro, regulamentado e útil no dia a dia.
+
+% 350 a 700 palavras
+\chapter{A ENTREGA POR DRONES NO IFOOD E NA AMAZON}
+
+\section{CRITÉRIOS DE ESCOLHA}
+
+Usamos quatro critérios. O primeiro é depender de TI: sem sistemas de rota, navegação e monitoramento, o serviço não funciona. O segundo é já atender clientes, sem ser apenas um protótipo. O terceiro é ter alcance limitado, o que combina com a ideia do abismo. O último é poder afetar o trabalho, o meio ambiente e a vida nas cidades.
+
+Escolhemos o iFood por atuar no Brasil e a Amazon por usar outro modelo e planejar uma expansão rápida. Parte dos dados vem das próprias empresas e, por isso, deve ser lida com cautela.
+
+\section{COMO FUNCIONA}
+
+Em Barueri, um mensageiro ou a robô ADA busca o pedido no restaurante. O drone percorre 3,6~km em cerca de cinco minutos e pousa no condomínio, onde um entregador faz a etapa final (FIGUEIREDO, 2026). O modelo DLV-2, da empresa brasileira Speedbird, tem GPS, paraquedas de emergência e gerenciamento remoto (MUNDO LOGÍSTICA, 2026). Ele leva até 5~kg e voa a 50~km/h, a 60~m de altura (BUTCHER, 2026).
+
+Na Amazon, o cliente escolhe um ponto de entrega no jardim, no quintal ou na entrada da garagem. O drone para no ar a cerca de 4~m do chão, verifica se há pessoas, animais, veículos ou outros obstáculos e só então solta a caixa. Funcionários acompanham os voos, sem vídeo ao vivo (GREENAWALT, 2025). A Figura~\ref{fig:etapas} compara as etapas, e o Quadro~\ref{qua:comparacao} resume as diferenças.
+
+\begin{figure}[htb]
+  \caption{\label{fig:etapas}Etapas da entrega por drone no iFood (Barueri) e na Amazon}
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize, node distance=4mm,
+      etapa/.style={draw,rounded corners,align=center,text width=2.05cm,minimum height=1.25cm,inner sep=2pt},
+      voo/.style={etapa,fill=blue!20},
+      seta/.style={-{Latex},thick}]
+    \node[font=\footnotesize\bfseries] (t1) {iFood};
+    \node[etapa,below=1mm of t1.south west,anchor=north west] (a1) {Restaurante};
+    \node[etapa,right=of a1] (a2) {Mensageiro ou robô ADA};
+    \node[voo,right=of a2] (a3) {Drone};
+    \node[etapa,right=of a3] (a4) {Local de pouso};
+    \node[etapa,right=of a4] (a5) {Entregador};
+    \node[etapa,right=of a5] (a6) {Cliente};
+    \foreach \i/\j in {a1/a2,a2/a3,a3/a4,a4/a5,a5/a6} \draw[seta] (\i) -- (\j);
+    \node[font=\footnotesize\bfseries,below=4mm of a1.south west,anchor=north west,inner xsep=3pt] (t2) {Amazon};
+    \node[etapa,below=1mm of t2.south west,anchor=north west] (b1) {Centro da Amazon};
+    \node[voo,right=of b1] (b2) {Drone};
+    \node[voo,right=of b2] (b3) {Verificação do local};
+    \node[voo,right=of b3] (b4) {Soltura da caixa};
+    \node[etapa,right=of b4] (b5) {Cliente};
+    \foreach \i/\j in {b1/b2,b2/b3,b3/b4,b4/b5} \draw[seta] (\i) -- (\j);
+  \end{tikzpicture}
+  \fonte{Elaborado pelos autores (2026), com base em Figueiredo (2026) e Greenawalt (2025).\\Nota: as etapas feitas pelo drone estão em azul.}
+\end{figure}
+
+\begin{quadro}[htb]
+  \caption{\label{qua:comparacao}Comparação entre a entrega tradicional e os dois modelos com drones}
+  \centering
+  \begin{SingleSpace}
+  \ABNTEXfontereduzida
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|L|L|L|}
+    \hline
+    \textbf{Aspecto} & \textbf{Moto, carro ou van} & \textbf{iFood} & \textbf{Amazon} \\ \hline
+    Caminho & Por terra & Aéreo, com início e fim por terra & Aéreo, do local de operação até a casa \\ \hline
+    Etapa final & Entregador & Entregador & O drone solta a caixa \\ \hline
+    Carga por pedido & Varia com o veículo & Até 5 kg & Até 5 libras (cerca de 2,3~kg) \\ \hline
+    Tempo & Varia; cerca de 1 hora na rota de Sergipe & Meta de até 30 minutos em Sergipe & Em geral, de 45 a 90 minutos; o mínimo é de 30 \\ \hline
+    Alcance & Amplo & 2 rotas (nov. 2026) & 11 locais nos EUA (ago. 2026) \\ \hline
+    Principal desafio & Trânsito e acesso & Criar rotas e locais de pouso & Segurança, espaço e ruído \\ \hline
+  \end{tabularx}
+  \end{SingleSpace}
+  \fonte{Elaborado pelos autores (2026), com base em Butcher (2026), Greenawalt (2025, 2026) e Mundo Logística (2026).}
+\end{quadro}
+
+\section{O QUE PODE MUDAR}
+
+Para nós, a principal novidade é unir pedido, rota, sensores e acompanhamento do voo em um só serviço. Ele pode ajudar em áreas separadas por rios e em entregas pequenas e urgentes. A Amazon, por exemplo, começou a levar remédios por drone no Texas em 2023 (REUTERS, 2025). Em Barueri, a rejeição de pedidos caiu até 48\% nos primeiros meses. Em Sergipe, foram evitados 81 mil~km de deslocamentos por terra em um ano (MUNDO LOGÍSTICA, 2026). Também vemos potencial para pessoas com mobilidade reduzida, desde que o preço e o local de entrega sejam acessíveis. Em Barueri, o cliente não paga a mais pelo drone (FIGUEIREDO, 2026), mas não encontramos nas fontes quanto cada entrega custa às empresas.
+
+No trabalho, o efeito depende do modelo. Em 2024, o Brasil tinha 274 mil entregadores que usavam aplicativos. Entre os motociclistas de aplicativos, 84,3\% estavam na informalidade (AGÊNCIA GOV, 2025). No iFood, os entregadores continuam na etapa final e, segundo a reportagem, mantêm seus ganhos (MUNDO LOGÍSTICA, 2026). Já na Amazon, o drone chega à casa do cliente, o que pode reduzir esse trabalho. Novas vagas em manutenção e monitoramento podem não compensar quem perder renda.
+
+No meio ambiente, os resultados também variam. Em um estudo, os drones emitiram 84\% menos gases de efeito estufa por pacote do que caminhões a diesel, mas gastaram mais energia do que bicicletas elétricas (RODRIGUES \emph{et al.}, 2022 \emph{apud} KREIER, 2022). Outro estudo viu impacto menor que o da entrega por terra na maioria dos casos, mas novos depósitos e percursos maiores podem reduzir essa vantagem (STOLAROFF \emph{et al.}, 2018).
+
+Há ainda riscos para os moradores. Em College Station, no Texas, houve reclamações de barulho (PALMER, 2024). O serviço foi encerrado em 2025, e a Amazon citou o fim do aluguel e a integração dos drones à sua rede de entregas (SURETTE, 2025). No mesmo ano, dois drones bateram em um guindaste no Arizona. A empresa negou falha nos drones, e as autoridades anunciaram uma investigação (REUTERS, 2025). Outro drone atingiu um cabo de internet no Texas, sem feridos (DALEO, 2025). As câmeras também levantam dúvidas sobre privacidade, mas o iFood diz usá-las só para navegação e segurança (FIGUEIREDO, 2026).
+
+% 150 a 300 palavras
+\chapter{CONCLUSÕES}
+
+Escolhemos a entrega por drones porque ela aproxima uma tecnologia que ainda parece distante de algo comum, como pedir comida. O que mais nos chamou a atenção foi o modelo do iFood, em que o drone faz o trecho difícil e uma pessoa termina a entrega.
+
+Em comparação com motos, carros e vans, o drone evita o trânsito e pode encurtar o caminho. Por outro lado, os modelos estudados levam pouca carga e dependem do clima, de autorizações e de locais seguros. Por isso, vemos o drone como um complemento, e não como um substituto das outras formas de entrega.
+
+Na nossa opinião, ele pode se tornar comum em algumas rotas em 5 a 10 anos. Para chegar à maioria das pessoas, deve demorar mais. Essa estimativa é do grupo e não vem das fontes. Imaginamos três futuros possíveis: rotas fixas para lugares de difícil acesso, prioridade para itens urgentes, como remédios, ou uso amplo nas cidades, se as regras, os custos e os moradores permitirem.
+
+Para atravessar o abismo, as empresas precisam comprovar a segurança, reduzir o barulho, proteger a privacidade e mostrar que o custo compensa. Também é importante discutir o futuro dos entregadores e levar o serviço além de bairros e condomínios selecionados. A tecnologia já funciona em algumas rotas, mas ainda precisa se mostrar segura, viável e justa em mais lugares.
+
+% ================= POS-TEXTUAIS =================
+\postextual
+
+% referencias (NBR 6023): alinhadas a esquerda, espaco simples, separadas por uma linha em branco
+\chapter*[REFERÊNCIAS]{REFERÊNCIAS}
+\addcontentsline{toc}{chapter}{REFERÊNCIAS}
+
+\begin{SingleSpace}
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{12pt}
+
+AGÊNCIA GOV. 1,7 milhão de pessoas trabalhavam por meio de plataformas e aplicativos de serviços em 2024, diz IBGE. \textbf{Agência Gov}, 17 out. 2025. Disponível em: \url{https://agenciagov.ebc.com.br/noticias/202510/numero-de-trabalhadores-por-aplicativos-cresceu-25-4-entre-2022-e-2024}. Acesso em: 1 dez. 2026.
+
+AGÊNCIA GOV. Novas regras para drones reforçam segurança e orientam pilotos sobre como operar. \textbf{Agência Gov}, 26 ago. 2026. Disponível em: \url{https://agenciagov.ebc.com.br/noticias/202608/novas-regras-para-drones-reforcam-seguranca-e-orientam-pilotos-sobre-como-operar-no-brasil-1}. Acesso em: 1 dez. 2026.
+
+AGÊNCIA NACIONAL DE AVIAÇÃO CIVIL (Brasil). \textbf{Regulamento Brasileiro da Aviação Civil nº~100}: requisitos gerais para aeronaves não tripuladas de uso civil. Emenda nº~00. Aprovado pela Resolução nº~805, de 15 de junho de 2026. [Brasília]: ANAC, 2026. Disponível em: \url{https://pergamum.anac.gov.br/arquivos/RBAC100EMD00.pdf}. Acesso em: 1 dez. 2026.
+
+BUTCHER, I. iFood lança operação com drones em Barueri/SP. \textbf{Mobile Time}, 1 jun. 2026. Disponível em: \url{https://www.mobiletime.com.br/noticias/01/06/2026/ifood-com-drones-barueri/}. Acesso em: 1 dez. 2026.
+
+DALEO, J. NTSB will not investigate Amazon drone incident in Texas. \textbf{FLYING Magazine}, 26 nov. 2025. Disponível em: \url{https://www.flyingmag.com/ntsb-amazon-drone-delivery-incident-texas/}. Acesso em: 1 dez. 2026.
+
+DUKOWITZ, Z. FAA reports 2.2 million UTM flights, but Part 108 still has no release date. \textbf{UAV Coach}, 17 nov. 2026. Disponível em: \url{https://uavcoach.com/faa-utm-flights-part-108-update/}. Acesso em: 1 dez. 2026.
+
+FERNANDES, R. Leia com moderação: Crossing the Chasm (Geoffrey Moore). \textbf{InfoMoney}, 5 fev. 2026. Disponível em: \url{https://www.infomoney.com.br/colunistas/rodrigo-fernandes/leia-com-moderacao-crossing-the-chasm-geoffrey-moore/}. Acesso em: 1 dez. 2026.
+
+FIGUEIREDO, A. L. iFood inicia entregas por drone em São Paulo. \textbf{Olhar Digital}, 1 jun. 2026. Disponível em: \url{https://olhardigital.com.br/2026/06/01/carros-e-tecnologia/ifood-inicia-entregas-por-drone-em-sao-paulo/}. Acesso em: 1 dez. 2026.
+
+GREENAWALT, T. Prime Air: how Amazon drone delivery works to bring everyday essentials to customers fast. \textbf{About Amazon}, 20 maio 2025. Atualizado em: 19 nov. 2026. Disponível em: \url{https://www.aboutamazon.com/news/transportation/amazon-drone-deliver-package}. Acesso em: 1 dez. 2026.
+
+GREENAWALT, T. Amazon Prime Air drone delivery is expanding to nearly 500 US cities and towns this year. \textbf{About Amazon}, 19 ago. 2026. Disponível em: \url{https://www.aboutamazon.com/news/transportation/amazon-prime-air-drone-delivery-expansion}. Acesso em: 1 dez. 2026.
+
+KREIER, F. Drones bearing parcels deliver big carbon savings. \textbf{Scientific American}, 10 ago. 2022. Disponível em: \url{https://www.scientificamerican.com/article/drones-bearing-parcels-deliver-big-carbon-savings/}. Acesso em: 1 dez. 2026.
+
+MATOS, D. D. de. Comércio eletrônico e urbanização logística na última milha da entrega. \textbf{Cadernos Metrópole}, São Paulo, v.~27, n.~64, e6469458, set./dez. 2025. DOI: \url{https://doi.org/10.1590/2236-9996.2025-6469458-pt}. Disponível em: \url{https://revistas.pucsp.br/index.php/metropole/article/download/74316/48941/251538}. Acesso em: 1 dez. 2026.
+
+MUNDO LOGÍSTICA. Rota por drone do iFood em Sergipe completa um ano de operações com mil entregas por mês. \textbf{Mundo Logística}, 10 nov. 2026. Disponível em: \url{https://mundologistica.com.br/noticias/ifood-realiza-mil-entregas-por-mes-com-drones-em-sergipe}. Acesso em: 1 dez. 2026.
+
+PALMER, A. Amazon drone delivery faces latest challenge in Texas: annoyed residents. \textbf{NBC News}, 16 ago. 2024. Disponível em: \url{https://www.nbcnews.com/tech/tech-news/amazon-drone-delivery-faces-latest-challenge-texas-annoyed-residents-rcna166942}. Acesso em: 1 dez. 2026.
+
+REUTERS. NTSB, FAA to investigate after 2 Amazon delivery drones crash in Arizona. \textbf{NBC News}, 3 out. 2025. Disponível em: \url{https://www.nbcnews.com/news/us-news/ntsb-faa-investigate-2-amazon-delivery-drones-crash-arizona-rcna235345}. Acesso em: 1 dez. 2026.
+
+STOLAROFF, J. K. \emph{et al}. Energy use and life cycle greenhouse gas emissions of drones for commercial package delivery. \textbf{Nature Communications}, v.~9, n.~1, art.~409, 2018. DOI: \url{https://doi.org/10.1038/s41467-017-02411-5}. Disponível em: \url{https://www.nature.com/articles/s41467-017-02411-5}. Acesso em: 1 dez. 2026.
+
+SURETTE, R. Amazon to end Prime Air drone deliveries in College Station as service expands nationwide. \textbf{KBTX}, 24 ago. 2025. Disponível em: \url{https://www.kbtx.com/2025/08/24/amazon-end-prime-air-drone-deliveries-college-station-service-expands-nationwide/?outputType=amp}. Acesso em: 1 dez. 2026.
+
+\end{SingleSpace}
+
+\end{document}

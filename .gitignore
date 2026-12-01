@@ -1,0 +1,17 @@
+# arquivos gerados pelo LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.loq
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/relatorio/relatorio.pdf
+
+# lixo de sistema
+desktop.ini
+Thumbs.db
+.DS_Store
