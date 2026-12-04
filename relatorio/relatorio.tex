@@ -166,9 +166,11 @@ Escolhemos o iFood por atuar no Brasil e a Amazon por usar outro modelo e planej
 
 \section{COMO FUNCIONA}
 
-Em Barueri, um mensageiro ou a robô ADA busca o pedido no restaurante. O drone percorre 3,6~km em cerca de cinco minutos e pousa no condomínio, onde um entregador faz a etapa final (FIGUEIREDO, 2026). O modelo DLV-2, da empresa brasileira Speedbird, tem GPS, paraquedas de emergência e gerenciamento remoto (MUNDO LOGÍSTICA, 2026). Ele leva até 5~kg e voa a 50~km/h, a 60~m de altura (BUTCHER, 2026).
+Em Barueri, o serviço começou em horários restritos, ligando o Shopping Iguatemi Alphaville a condomínios residenciais (SBT NEWS, 2026). Um mensageiro ou a robô ADA busca o pedido no restaurante; o drone percorre 3,6~km em cerca de cinco minutos e pousa no condomínio, onde um entregador faz a etapa final (FIGUEIREDO, 2026). O modelo DLV-2, da empresa brasileira Speedbird, usa GPS para seguir a rota autorizada, opera sob ventos de até 55~km/h, tem paraquedas de emergência e recebe gerenciamento remoto a partir de um centro de controle (MUNDO LOGÍSTICA, 2026). Ele leva até 5~kg e voa a 50~km/h, a 60~m de altura (BUTCHER, 2026).
 
-Na Amazon, o cliente escolhe um ponto de entrega no jardim, no quintal ou na entrada da garagem. O drone para no ar a cerca de 4~m do chão, verifica se há pessoas, animais, veículos ou outros obstáculos e só então solta a caixa. Funcionários acompanham os voos, sem vídeo ao vivo (GREENAWALT, 2025). A Figura~\ref{fig:etapas} compara as etapas, e o Quadro~\ref{qua:comparacao} resume as diferenças.
+Na Amazon, o cliente escolhe um ponto de entrega no jardim, no quintal ou na entrada da garagem. O drone decola na vertical, voa como um avião e, ao chegar, para no ar a cerca de 4~m do chão; câmeras e sensores verificam se há pessoas, animais, veículos ou outros obstáculos antes de soltar a caixa. Funcionários acompanham o trajeto em uma estação com mapa de voo, sem vídeo ao vivo (GREENAWALT, 2025). Fora dos Estados Unidos, a empresa iniciou um teste em Darlington, no Reino Unido, com limite de 10 voos por hora e 100 entregas diárias (NOBRE, 2026).
+
+Por trás desses dois modelos está a sinergia entre tecnologias complementares. A entrega por drones não nasce de uma inovação isolada, mas da combinação de GPS, sensores, sistemas de comunicação, automação e monitoramento remoto, lógica também visível nos galpões robotizados da Amazon (NOBRE, 2026). Quando tecnologias já existentes avançam e ficam mais acessíveis, mesclá-las permite criar aplicações que seriam restritas se cada peça atuasse sozinha. Esse processo ajuda a explicar o surgimento contínuo de startups que buscam integrar tecnologias emergentes e validar novos serviços (ANDERSON JR.; PARKER, 2013; RIES, 2011), ainda que o risco de fracasso seja alto enquanto custos e adoção permanecem incertos. A Figura~\ref{fig:etapas} compara as etapas, e o Quadro~\ref{qua:comparacao} resume as diferenças.
 
 \begin{figure}[htb]
   \caption{\label{fig:etapas}Etapas da entrega por drone no iFood (Barueri) e na Amazon}
@@ -203,23 +205,24 @@ Na Amazon, o cliente escolhe um ponto de entrega no jardim, no quintal ou na ent
   \begin{SingleSpace}
   \ABNTEXfontereduzida
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|L|L|L|}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|L|L|L|}
     \hline
     \textbf{Aspecto} & \textbf{Moto, carro ou van} & \textbf{iFood} & \textbf{Amazon} \\ \hline
-    Caminho & Por terra & Aéreo, com início e fim por terra & Aéreo, do local de operação até a casa \\ \hline
-    Etapa final & Entregador & Entregador & O drone solta a caixa \\ \hline
-    Carga por pedido & Varia com o veículo & Até 5 kg & Até 5 libras (cerca de 2,3~kg) \\ \hline
-    Tempo & Varia; cerca de 1 hora na rota de Sergipe & Meta de até 30 minutos em Sergipe & Em geral, de 45 a 90 minutos; o mínimo é de 30 \\ \hline
-    Alcance & Amplo & 2 rotas (nov. 2026) & 11 locais nos EUA (ago. 2026) \\ \hline
-    Principal desafio & Trânsito e acesso & Criar rotas e locais de pouso & Segurança, espaço e ruído \\ \hline
+    Trajeto & Por terra & Misto (ar e terra) & Aéreo até a casa \\ \hline
+    Etapa final & Entregador & Entregador & Soltura pelo drone \\ \hline
+    Carga máxima & Varia com o veículo & Até 5~kg & Até 2,3~kg (5 libras) \\ \hline
+    Tempo observado & Cerca de 1~h em Sergipe (36~km) & Voo de 5~min (Barueri) e 10~min (Sergipe) & Sem média pública divulgada \\ \hline
+    Meta ou estimativa & Varia com o trânsito & Meta total de até 30~min (Sergipe) & Estimativa de 45 a 90~min (mín. 30~min) \\ \hline
+    Alcance atual & Amplo & 2 rotas no BR (nov. 2026) & 11 locais nos EUA e 1 teste no Reino Unido \\ \hline
+    Principal desafio & Trânsito e acesso & Rotas e locais de pouso & Segurança, espaço e ruído \\ \hline
   \end{tabularx}
   \end{SingleSpace}
-  \fonte{Elaborado pelos autores (2026), com base em Butcher (2026), Greenawalt (2025, 2026) e Mundo Logística (2026).}
+  \fonte{Elaborado pelos autores (2026), com base em Butcher (2026), Figueiredo (2026), Greenawalt (2025, 2026), Mundo Logística (2026) e Nobre (2026).\\Nota: tempos de voo e de rota terrestre referem-se a operações observadas; metas e faixas totais são estimativas divulgadas pelas empresas.}
 \end{quadro}
 
 \section{O QUE PODE MUDAR}
 
-Para nós, a principal novidade é unir pedido, rota, sensores e acompanhamento do voo em um só serviço. Ele pode ajudar em áreas separadas por rios e em entregas pequenas e urgentes. A Amazon, por exemplo, começou a levar remédios por drone no Texas em 2023 (REUTERS, 2025). Em Barueri, a rejeição de pedidos caiu até 48\% nos primeiros meses. Em Sergipe, foram evitados 81 mil~km de deslocamentos por terra em um ano (MUNDO LOGÍSTICA, 2026). Também vemos potencial para pessoas com mobilidade reduzida, desde que o preço e o local de entrega sejam acessíveis. Em Barueri, o cliente não paga a mais pelo drone (FIGUEIREDO, 2026), mas não encontramos nas fontes quanto cada entrega custa às empresas.
+Para nós, a principal novidade é unir pedido, rota, sensores e acompanhamento do voo em um só serviço. Ele pode ajudar em áreas separadas por rios e em entregas pequenas e urgentes. A Amazon, por exemplo, começou a levar remédios por drone no Texas em 2023 (REUTERS, 2025). Em Barueri, a rejeição de pedidos caiu até 48\% nos primeiros meses. Em Sergipe, foram evitados 81 mil~km de deslocamentos por terra em um ano (MUNDO LOGÍSTICA, 2026). Também vemos potencial para pessoas com mobilidade reduzida, desde que o preço e o local de entrega sejam acessíveis. Em Barueri, o cliente não paga a mais pelo drone (FIGUEIREDO, 2026), enquanto na Amazon o serviço cobra US\$~4,99 por entrega (NOBRE, 2026); ainda assim, não encontramos nas fontes quanto cada voo custa às empresas.
 
 No trabalho, o efeito depende do modelo. Em 2024, o Brasil tinha 274 mil entregadores que usavam aplicativos. Entre os motociclistas de aplicativos, 84,3\% estavam na informalidade (AGÊNCIA GOV, 2025). No iFood, os entregadores continuam na etapa final e, segundo a reportagem, mantêm seus ganhos (MUNDO LOGÍSTICA, 2026). Já na Amazon, o drone chega à casa do cliente, o que pode reduzir esse trabalho. Novas vagas em manutenção e monitoramento podem não compensar quem perder renda.
 
@@ -249,12 +252,15 @@ Para atravessar o abismo, as empresas precisam comprovar a segurança, reduzir o
 \raggedright
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{12pt}
+\interlinepenalty=10000
 
 AGÊNCIA GOV. 1,7 milhão de pessoas trabalhavam por meio de plataformas e aplicativos de serviços em 2024, diz IBGE. \textbf{Agência Gov}, 17 out. 2025. Disponível em: \url{https://agenciagov.ebc.com.br/noticias/202510/numero-de-trabalhadores-por-aplicativos-cresceu-25-4-entre-2022-e-2024}. Acesso em: 1 dez. 2026.
 
 AGÊNCIA GOV. Novas regras para drones reforçam segurança e orientam pilotos sobre como operar. \textbf{Agência Gov}, 26 ago. 2026. Disponível em: \url{https://agenciagov.ebc.com.br/noticias/202608/novas-regras-para-drones-reforcam-seguranca-e-orientam-pilotos-sobre-como-operar-no-brasil-1}. Acesso em: 1 dez. 2026.
 
 AGÊNCIA NACIONAL DE AVIAÇÃO CIVIL (Brasil). \textbf{Regulamento Brasileiro da Aviação Civil nº~100}: requisitos gerais para aeronaves não tripuladas de uso civil. Emenda nº~00. Aprovado pela Resolução nº~805, de 15 de junho de 2026. [Brasília]: ANAC, 2026. Disponível em: \url{https://pergamum.anac.gov.br/arquivos/RBAC100EMD00.pdf}. Acesso em: 1 dez. 2026.
+
+ANDERSON JR., E. G.; PARKER, G. G. Integration and cospecialization of emerging complementary technologies by startups. \textbf{Production and Operations Management}, v.~22, n.~6, p.~1356--1373, nov. 2013. DOI: \url{https://doi.org/10.1111/j.1937-5956.2012.01415.x}.
 
 BUTCHER, I. iFood lança operação com drones em Barueri/SP. \textbf{Mobile Time}, 1 jun. 2026. Disponível em: \url{https://www.mobiletime.com.br/noticias/01/06/2026/ifood-com-drones-barueri/}. Acesso em: 1 dez. 2026.
 
@@ -276,9 +282,15 @@ MATOS, D. D. de. Comércio eletrônico e urbanização logística na última mil
 
 MUNDO LOGÍSTICA. Rota por drone do iFood em Sergipe completa um ano de operações com mil entregas por mês. \textbf{Mundo Logística}, 10 nov. 2026. Disponível em: \url{https://mundologistica.com.br/noticias/ifood-realiza-mil-entregas-por-mes-com-drones-em-sergipe}. Acesso em: 1 dez. 2026.
 
+NOBRE, F. Amazon aposta em Alexa humanizada, entrega por drones e logística do futuro. \textbf{UOL Tilt}, 8 jun. 2026. Disponível em: \url{https://www.uol.com.br/tilt/noticias/redacao/2026/06/08/dentro-do-lcy3-o-galpao-da-amazon-que-quer-redesenhar-a-logistica-global.htm}. Acesso em: 4 dez. 2026.
+
 PALMER, A. Amazon drone delivery faces latest challenge in Texas: annoyed residents. \textbf{NBC News}, 16 ago. 2024. Disponível em: \url{https://www.nbcnews.com/tech/tech-news/amazon-drone-delivery-faces-latest-challenge-texas-annoyed-residents-rcna166942}. Acesso em: 1 dez. 2026.
 
 REUTERS. NTSB, FAA to investigate after 2 Amazon delivery drones crash in Arizona. \textbf{NBC News}, 3 out. 2025. Disponível em: \url{https://www.nbcnews.com/news/us-news/ntsb-faa-investigate-2-amazon-delivery-drones-crash-arizona-rcna235345}. Acesso em: 1 dez. 2026.
+
+RIES, E. \textbf{The Lean Startup}: how today's entrepreneurs use continuous innovation to create radically successful businesses. New York: Crown Business, 2011.
+
+SBT NEWS. iFood aposta em drones para agilizar entregas na Grande São Paulo. [S. l.], 3 jun. 2026. 1 vídeo (3 min 42 s). Publicado no canal SBT News no YouTube. Disponível em: \url{https://www.youtube.com/watch?v=RwcBtTdlRio}. Acesso em: 4 dez. 2026.
 
 STOLAROFF, J. K. \emph{et al}. Energy use and life cycle greenhouse gas emissions of drones for commercial package delivery. \textbf{Nature Communications}, v.~9, n.~1, art.~409, 2018. DOI: \url{https://doi.org/10.1038/s41467-017-02411-5}. Disponível em: \url{https://www.nature.com/articles/s41467-017-02411-5}. Acesso em: 1 dez. 2026.
 
