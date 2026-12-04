@@ -10,8 +10,6 @@
 \usepackage{mathptmx}
 \usepackage{indentfirst}
 \usepackage{graphicx}
-\usepackage{array}
-\usepackage{tabularx}
 \usepackage{xurl}
 % nao quebra o endereco logo depois de "https:"
 \renewcommand{\UrlBigBreaks}{}
@@ -28,18 +26,19 @@
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
 
-% quadros (informacao textual), numerados em sequencia no documento todo
-\newcommand{\quadroname}{Quadro}
-\newfloat{quadro}{loq}{\quadroname}
+% graficos, numerados em sequencia no documento todo
+\newcommand{\graficoname}{Gráfico}
+\newfloat{grafico}{logr}{\graficoname}
 
 % legendas em fonte reduzida, separadas por travessao (exigencia da ABNT)
 \captionnamefont{\ABNTEXfontereduzida}
 \captiontitlefont{\ABNTEXfontereduzida}
 \captiondelim{ -- }
-
-% colunas do quadro alinhadas a esquerda
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
 % ---------- dados do trabalho ----------
 \titulo{QUANDO O PEDIDO VEM PELO CÉU:\\ A ENTREGA POR DRONES NO IFOOD E NA AMAZON}
@@ -131,6 +130,8 @@ No Brasil, o Regulamento Brasileiro da Aviação Civil (RBAC) nº~100 foi aprova
 
 Geoffrey Moore usa a curva de difusão de Everett Rogers e coloca um abismo entre os primeiros usuários de uma tecnologia e a maioria inicial (MOORE, 1991 \emph{apud} FERNANDES, 2026). Os primeiros compram pela visão de futuro. Os outros esperam o risco diminuir e querem uma solução completa. A Figura~\ref{fig:abismo} mostra essa ideia e onde, em nossa avaliação, está a entrega por drones.
 
+Fernandes (2026) critica o modelo. Segundo ele, a curva original não tem saltos, e uma empresa pode fracassar por outros motivos, como um produto fraco ou um mercado pequeno. Por isso, usamos o abismo como ferramenta de análise, e não como regra. Um teste que dá certo não garante a adoção: o serviço também precisa ser seguro, regulamentado e útil no dia a dia.
+
 \begin{figure}[htb]
   \caption{\label{fig:abismo}O abismo na adoção de uma nova tecnologia}
   \centering
@@ -153,8 +154,6 @@ Geoffrey Moore usa a curva de difusão de Everett Rogers e coloca um abismo entr
   \fonte{Elaborado pelos autores (2026), com base em Fernandes (2026).}
 \end{figure}
 
-Fernandes (2026) critica o modelo. Segundo ele, a curva original não tem saltos, e uma empresa pode fracassar por outros motivos, como um produto fraco ou um mercado pequeno. Por isso, usamos o abismo como ferramenta de análise, e não como regra. Um teste que dá certo não garante a adoção: o serviço também precisa ser seguro, regulamentado e útil no dia a dia.
-
 % 350 a 700 palavras
 \chapter{A ENTREGA POR DRONES NO IFOOD E NA AMAZON}
 
@@ -168,9 +167,9 @@ Escolhemos o iFood por atuar no Brasil e a Amazon por usar outro modelo e planej
 
 Em Barueri, o serviço começou em horários restritos, ligando o Shopping Iguatemi Alphaville a condomínios residenciais (SBT NEWS, 2026). Um mensageiro ou a robô ADA busca o pedido no restaurante; o drone percorre 3,6~km em cerca de cinco minutos e pousa no condomínio, onde um entregador faz a etapa final (FIGUEIREDO, 2026). O modelo DLV-2, da empresa brasileira Speedbird, usa GPS para seguir a rota autorizada, opera sob ventos de até 55~km/h, tem paraquedas de emergência e recebe gerenciamento remoto a partir de um centro de controle (MUNDO LOGÍSTICA, 2026). Ele leva até 5~kg e voa a 50~km/h, a 60~m de altura (BUTCHER, 2026).
 
-Na Amazon, o cliente escolhe um ponto de entrega no jardim, no quintal ou na entrada da garagem. O drone decola na vertical, voa como um avião e, ao chegar, para no ar a cerca de 4~m do chão; câmeras e sensores verificam se há pessoas, animais, veículos ou outros obstáculos antes de soltar a caixa. Funcionários acompanham o trajeto em uma estação com mapa de voo, sem vídeo ao vivo (GREENAWALT, 2025). Fora dos Estados Unidos, a empresa iniciou um teste em Darlington, no Reino Unido, com limite de 10 voos por hora e 100 entregas diárias (NOBRE, 2026).
+Na Amazon, o cliente escolhe um ponto de entrega no jardim, no quintal ou na entrada da garagem para pacotes de até 2,3~kg (5 libras). O drone decola na vertical, voa como um avião e, ao chegar, para no ar a cerca de 4~m do chão; câmeras e sensores verificam se há pessoas, animais, veículos ou outros obstáculos antes de soltar a caixa. Funcionários acompanham o trajeto em uma estação com mapa de voo, sem vídeo ao vivo (GREENAWALT, 2025). Fora dos Estados Unidos, a empresa iniciou um teste em Darlington, no Reino Unido, com limite de 10 voos por hora e 100 entregas diárias (NOBRE, 2026).
 
-Por trás desses dois modelos está a sinergia entre tecnologias complementares. A entrega por drones não nasce de uma inovação isolada, mas da combinação de GPS, sensores, sistemas de comunicação, automação e monitoramento remoto, lógica também visível nos galpões robotizados da Amazon (NOBRE, 2026). Quando tecnologias já existentes avançam e ficam mais acessíveis, mesclá-las permite criar aplicações que seriam restritas se cada peça atuasse sozinha. Esse processo ajuda a explicar o surgimento contínuo de startups que buscam integrar tecnologias emergentes e validar novos serviços (ANDERSON JR.; PARKER, 2013; RIES, 2011), ainda que o risco de fracasso seja alto enquanto custos e adoção permanecem incertos. A Figura~\ref{fig:etapas} compara as etapas, e o Quadro~\ref{qua:comparacao} resume as diferenças.
+Por trás desses dois modelos está a sinergia entre tecnologias complementares. A entrega por drones não nasce de uma inovação isolada, mas da combinação de GPS, sensores, sistemas de comunicação, automação e monitoramento remoto, lógica também visível nos galpões robotizados da Amazon (NOBRE, 2026). Quando tecnologias já existentes avançam e ficam mais acessíveis, mesclá-las permite criar aplicações que seriam restritas se cada peça atuasse sozinha. Esse processo ajuda a explicar o surgimento contínuo de startups que buscam integrar tecnologias emergentes e validar novos serviços (ANDERSON JR.; PARKER, 2013; RIES, 2011), ainda que o risco de fracasso seja alto enquanto custos e adoção permanecem incertos. A Figura~\ref{fig:etapas} compara as etapas, e o Gráfico~\ref{gra:tempos} diferencia tempos observados das metas e estimativas divulgadas pelas empresas.
 
 \begin{figure}[htb]
   \caption{\label{fig:etapas}Etapas da entrega por drone no iFood (Barueri) e na Amazon}
@@ -199,26 +198,65 @@ Por trás desses dois modelos está a sinergia entre tecnologias complementares.
   \fonte{Elaborado pelos autores (2026), com base em Figueiredo (2026) e Greenawalt (2025).\\Nota: as etapas feitas pelo drone estão em azul.}
 \end{figure}
 
-\begin{quadro}[htb]
-  \caption{\label{qua:comparacao}Comparação entre a entrega tradicional e os dois modelos com drones}
+\begin{grafico}[htb]
+  \caption{\label{gra:tempos}Tempos de trajeto e entrega: resultados observados e metas ou estimativas}
   \centering
-  \begin{SingleSpace}
-  \ABNTEXfontereduzida
-  \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|L|L|L|}
-    \hline
-    \textbf{Aspecto} & \textbf{Moto, carro ou van} & \textbf{iFood} & \textbf{Amazon} \\ \hline
-    Trajeto & Por terra & Misto (ar e terra) & Aéreo até a casa \\ \hline
-    Etapa final & Entregador & Entregador & Soltura pelo drone \\ \hline
-    Carga máxima & Varia com o veículo & Até 5~kg & Até 2,3~kg (5 libras) \\ \hline
-    Tempo observado & Cerca de 1~h em Sergipe (36~km) & Voo de 5~min (Barueri) e 10~min (Sergipe) & Sem média pública divulgada \\ \hline
-    Meta ou estimativa & Varia com o trânsito & Meta total de até 30~min (Sergipe) & Estimativa de 45 a 90~min (mín. 30~min) \\ \hline
-    Alcance atual & Amplo & 2 rotas no BR (nov. 2026) & 11 locais nos EUA e 1 teste no Reino Unido \\ \hline
-    Principal desafio & Trânsito e acesso & Rotas e locais de pouso & Segurança, espaço e ruído \\ \hline
-  \end{tabularx}
-  \end{SingleSpace}
-  \fonte{Elaborado pelos autores (2026), com base em Butcher (2026), Figueiredo (2026), Greenawalt (2025, 2026), Mundo Logística (2026) e Nobre (2026).\\Nota: tempos de voo e de rota terrestre referem-se a operações observadas; metas e faixas totais são estimativas divulgadas pelas empresas.}
-\end{quadro}
+  \begin{tikzpicture}[font=\footnotesize, x=1cm, y=1cm]
+    % legenda no topo
+    \fill[blue!55] (0,5.25) rectangle (0.45,5.53);
+    \draw[blue!75!black, line width=0.6pt] (0,5.25) rectangle (0.45,5.53);
+    \node[right] at (0.52,5.39) {Resultado observado};
+    \fill[orange!25] (3.95,5.25) rectangle (4.40,5.53);
+    \draw[orange!80!black, dashed, line width=0.8pt] (3.95,5.25) rectangle (4.40,5.53);
+    \node[right] at (4.47,5.39) {Meta ou estimativa da empresa};
+
+    % grade vertical (0 a 90 min, 1 cm = 10 min)
+    \foreach \m/\x in {0/0, 15/1.5, 30/3.0, 45/4.5, 60/6.0, 75/7.5, 90/9.0} {
+      \draw[gray!28, line width=0.4pt] (\x,-0.25) -- (\x,4.85);
+      \draw (\x,-0.25) -- (\x,-0.35);
+      \node[below] at (\x,-0.36) {\m};
+    }
+    % eixos
+    \draw[line width=0.7pt] (0,-0.25) -- (9.3,-0.25);
+    \draw[line width=0.7pt] (0,-0.25) -- (0,4.85);
+    \node[below] at (4.5,-0.82) {Tempo (minutos)};
+
+    % --- Bloco 1: Resultados observados ---
+    \node[left, align=right] at (-0.15,4.3) {Terra -- Sergipe (36~km)};
+    \fill[blue!55] (0,4.06) rectangle (6.0,4.54);
+    \draw[blue!75!black, line width=0.6pt] (0,4.06) rectangle (6.0,4.54);
+    \node[right] at (6.08,4.3) {cerca de 60~min};
+
+    \node[left, align=right] at (-0.15,3.4) {iFood -- voo em Sergipe ($<$4~km)};
+    \fill[blue!55] (0,3.16) rectangle (1.0,3.64);
+    \draw[blue!75!black, line width=0.6pt] (0,3.16) rectangle (1.0,3.64);
+    \node[right] at (1.08,3.4) {cerca de 10~min (só voo)};
+
+    \node[left, align=right] at (-0.15,2.5) {iFood -- voo em Barueri (3,6~km)};
+    \fill[blue!55] (0,2.26) rectangle (0.5,2.74);
+    \draw[blue!75!black, line width=0.6pt] (0,2.26) rectangle (0.5,2.74);
+    \node[right] at (0.58,2.5) {cerca de 5~min (só voo)};
+
+    % divisor entre observados e metas/estimativas
+    \draw[gray!60, densely dotted, line width=0.6pt] (-4.4,1.92) -- (9.3,1.92);
+
+    % --- Bloco 2: Metas e estimativas das empresas ---
+    \node[left, align=right] at (-0.15,1.35) {iFood -- entrega total (Sergipe)};
+    \fill[orange!25] (0,1.11) rectangle (3.0,1.59);
+    \draw[orange!80!black, dashed, line width=0.8pt] (0,1.11) rectangle (3.0,1.59);
+    \node[right] at (3.08,1.35) {até 30~min (meta)};
+
+    \node[left, align=right] at (-0.15,0.45) {Amazon -- entrega total (EUA)};
+    % haste ate o minimo (30 min) + barra de faixa tipica (45 a 90 min)
+    \draw[orange!80!black, dashed, line width=0.9pt] (3.0,0.45) -- (4.5,0.45);
+    \fill[orange!80!black] (3.0,0.45) circle (2.2pt);
+    \node[left, font=\scriptsize, text=orange!70!black] at (2.88,0.45) {mín. 30};
+    \fill[orange!25] (4.5,0.21) rectangle (9.0,0.69);
+    \draw[orange!80!black, dashed, line width=0.8pt] (4.5,0.21) rectangle (9.0,0.69);
+    \node[font=\footnotesize] at (6.75,0.45) {45 a 90~min (faixa típica)};
+  \end{tikzpicture}
+  \fonte{Autores (2026), com base em Figueiredo (2026), Greenawalt (2025) e Mundo Logística (2026).\\Nota: nos voos do iFood, os tempos observados consideram apenas o trecho aéreo. No teste da Amazon no Reino Unido, o prazo estimado é de até 120~min (NOBRE, 2026).}
+\end{grafico}
 
 \section{O QUE PODE MUDAR}
 
